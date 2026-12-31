@@ -54,12 +54,12 @@
 .vault-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
 .vault-photo-pair figure{margin:0;background:#fff;border:1px solid #f0d6df;padding:5px 5px 8px;box-shadow:0 3px 9px #71324b18;transform:rotate(-1deg)}
 .vault-photo-pair figure:nth-child(2){transform:rotate(1.5deg)}
-.vault-photo-pair img{display:block;width:100%;height:clamp(105px,29vw,185px);object-fit:cover;border-radius:3px}
+.vault-photo-pair img{display:block;width:100%;height:clamp(105px,29vw,185px);object-fit:contain;object-position:center center;background:#fff7f1;border-radius:3px}
 .vault-photo-pair figcaption{font:.68rem 'Playfair Display',serif;color:#805468;text-align:center;padding-top:6px;line-height:1.25}
 .vault-photo-note{min-width:0}
 .vault-photo-note b{display:block;color:#a63f68;font:1.12rem 'Playfair Display',serif;margin-bottom:6px}
 .vault-photo-note p{margin:0;color:#563342;line-height:1.55;font-size:.82rem}
-@media(max-width:430px){.vault-photo-row{grid-template-columns:minmax(0,1.1fr) minmax(100px,.9fr);gap:8px;padding:8px}.vault-photo-note p{font-size:.76rem}.vault-photo-pair img{height:120px}}
+@media(max-width:430px){.vault-photo-row{grid-template-columns:minmax(0,1.1fr) minmax(100px,.9fr);gap:8px;padding:8px}.vault-photo-note p{font-size:.76rem}.vault-photo-pair img{height:140px;object-fit:contain}}
 .vault-open{display:none;text-align:left;animation:paperIn .8s both}
 .vault-open h3{font:2.5rem 'Great Vibes',cursive;text-align:center;color:#a63f68;margin:0 0 8px}
 .memory{background:#fff8fb;border:1px solid #f0c4d2;border-radius:16px;padding:14px 15px;margin:12px 0;box-shadow:0 6px 16px #9d496c12}
@@ -137,7 +137,7 @@
 <button class="heart" onclick="openLetter(5)"><span class="symbol">♡</span><small>06 · my duas</small></button>
 <button class="heart" onclick="openLetter(6)"><span class="symbol">♡</span><small>07 · little dreams</small></button>
 <button class="heart" onclick="openLetter(7)"><span class="symbol">♡</span><small>08 · always</small></button>
-</div><div class="hint">A little reminder: you can come back and open every heart again.</div><button class="back" onclick="document.getElementById('year-card').scrollIntoView({behavior:'smooth'})">One last little thing ♡</button>
+</div><div class="hint">A little reminder: you can come back and open every heart again.</div><button class="back" onclick="document.getElementById('year-card').scrollIntoView({behavior:'smooth'})">Here is the last thing ♡</button>
 </section>
 <section class="screen letter-screen hidden" id="letter"><article class="paper"><h3 id="letterTitle">Dear Jana,</h3><p id="letterBody"></p><div class="sign">Your jaani ♡</div></article><button class="back" onclick="closeLetter()">Back to the hearts</button></section>
 
@@ -146,22 +146,22 @@
 <div class="topline">Thank you for tolerating me this year</div>
 <div class="bunny-wrap">
 <svg class="bunny" viewBox="0 0 300 250" role="img" aria-label="A cute bunny runs in holding a pink rose">
-<g stroke="#211719" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-<path d="M105 88 Q75 35 94 12 Q111 -2 124 28 L135 78" fill="#fffdf9"/><path class="ear" d="M143 80 Q137 22 162 8 Q183 4 178 37 L168 91" fill="#fffdf9"/>
-<ellipse cx="142" cy="151" rx="69" ry="65" fill="#fffdf9"/>
-<ellipse cx="91" cy="167" rx="20" ry="27" fill="#fffdf9"/>
-<circle cx="122" cy="139" r="5" fill="#211719" stroke="none"/><circle cx="163" cy="139" r="5" fill="#211719" stroke="none"/>
-<path class="face" d="M139 151 q7 8 14 0" fill="none"/><path d="M145 146 q-5 -7 -10 0 q5 8 10 2 q5 6 10 -2 q-5 -7 -10 0" fill="#ef7e9f" stroke="none"/>
-<path d="M110 180 Q140 194 171 180" fill="none"/>
-<g class="leg back"><path d="M115 202 Q103 223 88 226 Q77 231 89 239 L127 237 Q141 231 135 211" fill="#fffdf9"/></g>
-<g class="leg"><path d="M165 202 Q179 223 196 226 Q208 232 196 240 L157 237 Q144 230 150 211" fill="#fffdf9"/></g>
-<path d="M188 162 Q215 151 222 130" fill="none"/>
+<g stroke="#171313" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M91 132 C48 116 48 69 70 50 C91 31 119 42 127 72 Q142 39 169 48 C201 59 204 100 184 126 Q164 150 132 150Z" fill="#fffdfb"/>
+<path class="ear" d="M83 87 C47 79 44 42 60 25 C78 7 102 28 105 57 L111 91Z" fill="#171313"/>
+<path d="M82 91 C64 69 69 47 82 42 C95 38 105 61 105 84" fill="#171313" stroke="none"/>
+<path d="M116 119 q-4 -5 -8 0 q4 7 8 2 q5 5 9 -2 q-5 -6 -9 0" fill="#171313" stroke="none"/>
+<circle cx="85" cy="113" r="4.5" fill="#171313" stroke="none"/><circle cx="143" cy="103" r="4.5" fill="#171313" stroke="none"/>
+<path d="M116 126 q-7 10 -15 4" fill="none"/>
+<path d="M103 145 Q91 166 108 188 Q126 207 155 191 L171 155" fill="#fffdfb"/>
+<path d="M153 153 Q175 140 190 151 Q196 166 176 176" fill="#fffdfb"/>
+<path d="M105 183 Q95 202 109 214" fill="none"/>
 </g>
-<g class="flower" stroke="#211719" stroke-width="4" stroke-linejoin="round">
-<path d="M218 177 Q222 142 237 105" fill="none" stroke="#668b68" stroke-width="7"/>
-<path d="M228 149 Q194 126 192 151 Q209 169 228 149" fill="#88a67b"/>
-<path d="M237 105 C205 103 194 77 215 59 C229 47 242 55 247 67 C262 44 290 58 286 80 C283 101 257 111 237 105Z" fill="#f38fb0"/>
-<path d="M222 82 Q224 66 241 69 Q253 55 267 70 Q280 87 258 91 Q245 89 244 102 Q235 88 222 82Z" fill="#f9b5c9"/>
+<g class="flower" stroke="#171313" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M183 191 Q190 148 205 105" fill="none" stroke="#526f50" stroke-width="8"/>
+<path d="M190 159 Q158 137 157 161 Q174 181 190 159" fill="#83a27a"/>
+<path d="M205 105 C173 104 162 76 181 53 C196 35 218 45 222 62 C238 38 270 52 266 78 C263 101 232 115 205 105Z" fill="#f49bb6"/>
+<path d="M187 80 C187 62 207 54 218 68 C232 53 251 68 239 83 C230 95 213 88 210 105 C202 92 187 96 187 80Z" fill="#f7b4c8"/>
 </g>
 </svg>
 </div>
@@ -192,10 +192,11 @@
 <h3>For the moments I keep ♡</h3>
 <p class="vault-gallery-intro">A little gallery of the faces behind my favourite memories.</p>
 <div class="vault-memory-grid">
-<article class="vault-photo-row"><div class="vault-photo-pair"><figure><img src="assets/hadi-1.jpg" alt="Hadi smiling"><figcaption>That smile of mine ♡</figcaption></figure><figure><img src="assets/hadi-2.jpg" alt="Hadi in a playful pose"><figcaption>A very serious pose (not really)</figcaption></figure></div><div class="vault-photo-note"><b>My side of the story</b><p>Two little snapshots of me, saved here because I wanted you to have a piece of my everyday world too.</p></div></article>
-<article class="vault-photo-row"><div class="vault-photo-pair"><figure><img src="assets/jana-1.jpg" alt="Jana holding a flower"><figcaption>You and your flowers ♡</figcaption></figure><figure><img src="assets/jana-2.jpg" alt="Jana smiling"><figcaption>One of my favourite smiles</figcaption></figure></div><div class="vault-photo-note"><b>Your side of the story</b><p>I could look at these pictures a hundred times and still find another little detail to adore. I hope you always have reasons to smile like this.</p></div></article>
+<article class="vault-photo-row"><div class="vault-photo-pair"><figure><img src="assets/hadi-1.jpg" alt="Hadi smiling"><figcaption>That smile of mine ♡</figcaption></figure><figure><img src="assets/jana-1.jpg" alt="Jana holding a flower"><figcaption>You and your flowers ♡</figcaption></figure></div><div class="vault-photo-note"><b>Two places, one little world</b><p>One from my side, one from yours. I love that these two pictures get to sit beside each other here.</p></div></article>
+<article class="vault-photo-row"><div class="vault-photo-pair"><figure><img src="assets/hadi-2.jpg" alt="Hadi in a playful pose"><figcaption>A very serious pose (not really)</figcaption></figure><figure><img src="assets/jana-2.jpg" alt="Jana smiling"><figcaption>One of my favourite smiles</figcaption></figure></div><div class="vault-photo-note"><b>My favourite view</b><p>Your smile beside one of my silly moments. Different screens, different places, but both part of the same story.</p></div></article>
 <article class="vault-photo-row"><div class="vault-photo-pair"><figure><img src="assets/hadi-3.jpg" alt="Hadi making a thoughtful expression"><figcaption>Me pretending to be thoughtful</figcaption></figure><figure><img src="assets/jana-3.jpg" alt="Jana with a playful filter"><figcaption>Your silly side too ♡</figcaption></figure></div><div class="vault-photo-note"><b>Us, in our own little way</b><p>Different places, different days, but somehow these little pictures belong in the same memory vault. Here's to more moments worth keeping.</p></div></article>
 </div>
+<div class="memory"><b>Closer than distance</b><p>Despite the distance, no one is closer to my heart than you. ♡</p></div>
 <div class="memory"><b>Our silly little world</b><p>“M high”, your scoldings, and that legendary “toke maar kheno ai?” — tiny things that somehow became favourite memories.</p></div>
 <div class="memory"><b>The calls</b><p>Even when we're far apart, those conversations make the distance feel a little smaller. Here's to more stories and laughter.</p></div>
 <div class="memory"><b>A promise for the next chapter</b><p>May the next year bring you gentleness, peace, answered duas, and many reasons to smile. I hope we keep collecting good memories.</p></div>
@@ -218,6 +219,7 @@
 <article class="dua-card"><h3>For what lies ahead</h3><p>Ya Allah, if something is good for our deen, our lives, and our future, make it easy in a halal and beautiful way. If it is not, guide us to what is better and grant our hearts contentment.</p></article>
 </div>
 <div class="dua-end">May every sincere dua find its way to the best answer. Ameen. ♡</div>
+<button class="back" onclick="document.getElementById('final').scrollIntoView({behavior:'smooth'})">Continue to the last page ♡</button>
 </section><section class="screen final" id="final">
 <div id="finalWords"><div class="thanks" id="thanks">Thank you</div><div class="word" id="word">For every thing</div></div>
 <div class="final-quote" id="quote"><p>I hope the thread of your fate is tied to mine.</p><span>— Hadi ♡</span></div>
