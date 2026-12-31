@@ -91,6 +91,20 @@
  .year-card .bunny-wrap{height:220px;width:min(280px,78vw)}
  .year-card .bottomline{font-size:clamp(1.4rem,6vw,2.1rem)}
 }
+\n
+/* Bunny page visibility fallback: never leave the scene blank */
+.year-card .bunny{opacity:1;transform:none}
+.year-card .topline,.year-card .bottomline,.year-card .ready,.year-card .signature{opacity:1;transform:none}
+.year-card .bunny .flower{opacity:1;transform:scale(1) rotate(0)}
+.year-card .bunny .face{opacity:1}
+.year-card.active .bunny{animation:bunnyArrive 2.5s cubic-bezier(.2,.8,.2,1) .2s both}
+.year-card.active .bunny .flower{animation:flowerPop .65s ease-out 2.55s both}
+.year-card.active .bunny .face{animation:facePop .6s ease-out 2.5s both}
+.year-card.active .topline{animation:yearTextIn .8s ease-out 2.9s both}
+.year-card.active .bottomline{animation:yearTextIn .9s ease-out 3.5s both}
+.year-card.active .signature{animation:yearTextIn .8s ease-out 3.9s both}
+.year-card.active .ready{animation:yearTextIn .8s ease-out 4.2s both}
+@keyframes yearTextIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 \n</style>
 </head>
 <body>
@@ -213,7 +227,10 @@ function vaultPress(n){if(vaultCode.length>=8)return;vaultCode+=n;vaultRender();
 function vaultClear(){vaultCode='';vaultRender();document.getElementById('vaultError').textContent=''}
 function vaultBackspace(){vaultCode=vaultCode.slice(0,-1);vaultRender()}
 function vaultClose(){document.getElementById('vaultOpen').style.display='none';document.getElementById('vaultLock').style.display='block';vaultClear()}
-const yearCardObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');yearCardObserver.unobserve(e.target)}})},{threshold:.35});yearCardObserver.observe(document.getElementById('year-card'));
+const yearCard=document.getElementById('year-card');
+if('IntersectionObserver' in window){const yearCardObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){yearCard.classList.add('active');yearCardObserver.disconnect()}})},{threshold:0,rootMargin:'0px 0px 120px 0px'});yearCardObserver.observe(yearCard)}
+else{yearCard.classList.add('active')}
+
 const words=['For every thing','For every laugh','For every smile','For every moment','For every prayer','For every memory','For every little thing','For being you'];
 let index=0;
 function playFinal(){const word=document.getElementById('word');word.textContent=words[index];word.style.animation='none';void word.offsetWidth;word.style.animation='wordFlash 1.2s both';index++;if(index<words.length){setTimeout(playFinal,1250)}else{setTimeout(dissolveFinal,1300)}}
