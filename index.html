@@ -234,11 +234,11 @@
 <section class="screen vault-screen" id="vault">
 <div class="eyebrow">a little place for our memories</div>
 <h2>Our Memory Vault</h2>
-<p class="vault-intro">Some moments are too precious to leave out in the open. This little vault has a birthday-shaped key. ♡</p>
+<p class="vault-intro">Some moments are too precious to leave out in the open. This little vault has a key from the day we first talked. ♡</p>
 <div class="vault-box" id="vaultBox">
 <div id="vaultLock">
 <div class="vault-lock">🔐</div>
-<div style="font:1.3rem 'Playfair Display',serif">Enter your birthday</div>
+<div style="font:1.3rem 'Playfair Display',serif">Enter the day we first talked</div>
 <p style="font-size:.8rem;color:#88566b;margin:6px 0">DDMMYYYY · eight little numbers</p>
 <div class="vault-dots" id="vaultDots">○ ○ ○ ○ ○ ○ ○ ○</div>
 <div class="vault-keypad">
@@ -302,7 +302,7 @@ function floatingHearts(){const s=document.getElementById('home');for(let i=0;i<
 floatingHearts();
 let vaultCode='';
 function vaultRender(){document.getElementById('vaultDots').textContent=Array.from({length:8},(_,i)=>i<vaultCode.length?'●':'○').join(' ')}
-function vaultPress(n){if(vaultCode.length>=8)return;vaultCode+=n;vaultRender();if(vaultCode.length===8){if(vaultCode==='19082026'){document.getElementById('vaultError').textContent='Unlocked — just for you ♡';setTimeout(()=>{document.getElementById('vaultLock').style.display='none';document.getElementById('vaultOpen').style.display='block';document.getElementById('vaultBox').style.boxShadow='0 18px 55px #0006,0 0 55px #f6c66c'},350)}else{document.getElementById('vaultError').textContent='Not quite, try your birthday again ♡';setTimeout(()=>{vaultCode='';vaultRender();document.getElementById('vaultError').textContent=''},1100)}}}
+function vaultPress(n){if(vaultCode.length>=8)return;vaultCode+=n;vaultRender();if(vaultCode.length===8){if(vaultCode==='19082026'){document.getElementById('vaultError').textContent='Unlocked — just for you ♡';setTimeout(()=>{document.getElementById('vaultLock').style.display='none';document.getElementById('vaultOpen').style.display='block';document.getElementById('vaultBox').style.boxShadow='0 18px 55px #0006,0 0 55px #f6c66c'},350)}else{document.getElementById('vaultError').textContent='Not quite, try that day again ♡';setTimeout(()=>{vaultCode='';vaultRender();document.getElementById('vaultError').textContent=''},1100)}}}
 function vaultClear(){vaultCode='';vaultRender();document.getElementById('vaultError').textContent=''}
 function vaultBackspace(){vaultCode=vaultCode.slice(0,-1);vaultRender()}
 function vaultClose(){document.getElementById('vaultOpen').style.display='none';document.getElementById('vaultLock').style.display='block';vaultClear()}
