@@ -35,7 +35,7 @@
 @keyframes bunnyArrive{0%{opacity:0;transform:translateX(-120vw) translateY(15px)}12%{opacity:1}65%{transform:translateX(12px) translateY(-8px)}80%{transform:translateX(-5px) translateY(2px)}100%{opacity:1;transform:translateX(0) translateY(0)}}
 @keyframes runLeg{to{transform:rotate(32deg)}}@keyframes earBounce{to{transform:rotate(8deg)}}@keyframes flowerPop{to{opacity:1;transform:scale(1) rotate(0)}}@keyframes facePop{to{opacity:1;transform:scale(1)}}@keyframes heartAppear{from{opacity:0;transform:scale(.2) rotate(-25deg)}to{opacity:.9;transform:scale(1) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.year-card .bunny,.year-card .bunny .leg,.year-card .bunny .ear{animation:none!important;transform:none!important;opacity:1!important}.year-card .topline,.year-card .bottomline,.year-card .ready,.year-card .signature{opacity:1;transform:none}}
-\n
+
 /* Memory vault */
 .vault-screen{background:radial-gradient(ellipse at 50% 45%,#5b2b45,#1a1019 78%);flex-direction:column;text-align:center;color:#fff4f6}
 .vault-screen h2{font:clamp(3rem,10vw,5rem) 'Great Vibes',cursive;color:#ffd2e1;text-shadow:0 0 24px #f37ca8;margin:8px 0}
@@ -54,7 +54,7 @@
 .memory b{display:block;color:#a63f68;font:1.35rem 'Playfair Display',serif;margin-bottom:5px}
 .memory p{margin:0;color:#563342;line-height:1.65;font-size:.93rem}
 .vault-open .close-vault{display:block;margin:16px auto 0;border:0;background:#a83e68;color:white;border-radius:24px;padding:11px 20px;cursor:pointer}
-\n
+
 /* Dua page */
 .dua-screen{background:radial-gradient(ellipse at 50% 40%,#45263b,#160e18 78%);color:#fff4f6;flex-direction:column;text-align:center}
 .dua-screen h2{font:clamp(3rem,10vw,5rem) 'Great Vibes',cursive;color:#ffd1e0;text-shadow:0 0 22px #ed80a9;margin:8px 0}
@@ -66,6 +66,31 @@
 .dua-card p{font: .96rem/1.7 'Playfair Display',serif;margin:0}
 .dua-end{font:clamp(1.8rem,6vw,2.6rem) 'Great Vibes',cursive;color:#ffd2e1;margin:22px 0 0}
 @media(max-width:520px){.dua-list{grid-template-columns:1fr}}
+
+/* Mobile layout repair: keep each new section in a single vertical column */
+.vault-screen,.dua-screen,.year-card{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%;max-width:100vw;min-width:0;overflow-x:hidden}
+.vault-screen>* ,.dua-screen>* ,.year-card>*{flex-shrink:0}
+.vault-screen .eyebrow,.dua-screen .eyebrow{width:100%;text-align:center}
+.vault-intro,.dua-lead{width:min(100%,510px);max-width:510px;padding:0 4px;overflow-wrap:anywhere}
+.vault-box{width:min(430px,100%);max-width:100%;min-width:0;margin:0 auto}
+.vault-open{width:100%;min-width:0;overflow-wrap:anywhere}
+.dua-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:min(760px,100%);max-width:100%;min-width:0;margin:0 auto;gap:13px}
+.dua-card{width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal}
+.dua-card p{overflow-wrap:anywhere}
+.year-card{padding:42px 20px;gap:12px}
+.year-card .topline,.year-card .bottomline,.year-card .ready,.year-card .signature{width:100%;max-width:850px}
+@media(max-width:600px){
+ .vault-screen,.dua-screen{padding:52px 18px!important;min-height:100svh;height:auto}
+ .dua-list{grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:460px;gap:14px}
+ .dua-card{padding:18px 17px}
+ .dua-card h3{font-size:1.25rem}
+ .dua-card p{font-size:1rem;line-height:1.7}
+ .vault-box{padding:23px 16px}
+ .vault-keypad{width:min(280px,100%)}
+ .year-card{min-height:100svh;padding:44px 20px}
+ .year-card .bunny-wrap{height:220px;width:min(280px,78vw)}
+ .year-card .bottomline{font-size:clamp(1.4rem,6vw,2.1rem)}
+}
 \n</style>
 </head>
 <body>
@@ -118,7 +143,7 @@
 <div class="signature">— Hadi ♡</div>
 <div class="ready">(Be ready for 2027 as well!) ♡</div>
 </section>
-\n
+
 <section class="screen vault-screen" id="vault">
 <div class="eyebrow">a little place for our memories</div>
 <h2>Our Memory Vault</h2>
@@ -149,7 +174,7 @@
 </div>
 </div>
 </section>
-\n
+
 <section class="screen dua-screen" id="dua">
 <div class="eyebrow">a few prayers from my heart</div>
 <h2>A page of duas</h2>
@@ -163,7 +188,7 @@
 <article class="dua-card"><h3>For what lies ahead</h3><p>Ya Allah, if something is good for our deen, our lives, and our future, make it easy in a halal and beautiful way. If it is not, guide us to what is better and grant our hearts contentment.</p></article>
 </div>
 <div class="dua-end">May every sincere dua find its way to the best answer. Ameen. ♡</div>
-</section>\n<section class="screen final" id="final">
+</section><section class="screen final" id="final">
 <div id="finalWords"><div class="thanks" id="thanks">Thank you</div><div class="word" id="word">For every thing</div></div>
 <div class="final-quote" id="quote"><p>I hope the thread of your fate is tied to mine.</p><span>— Hadi ♡</span></div>
 </section>
@@ -188,7 +213,7 @@ function vaultPress(n){if(vaultCode.length>=8)return;vaultCode+=n;vaultRender();
 function vaultClear(){vaultCode='';vaultRender();document.getElementById('vaultError').textContent=''}
 function vaultBackspace(){vaultCode=vaultCode.slice(0,-1);vaultRender()}
 function vaultClose(){document.getElementById('vaultOpen').style.display='none';document.getElementById('vaultLock').style.display='block';vaultClear()}
-\nconst yearCardObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');yearCardObserver.unobserve(e.target)}})},{threshold:.35});yearCardObserver.observe(document.getElementById('year-card'));
+const yearCardObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');yearCardObserver.unobserve(e.target)}})},{threshold:.35});yearCardObserver.observe(document.getElementById('year-card'));
 const words=['For every thing','For every laugh','For every smile','For every moment','For every prayer','For every memory','For every little thing','For being you'];
 let index=0;
 function playFinal(){const word=document.getElementById('word');word.textContent=words[index];word.style.animation='none';void word.offsetWidth;word.style.animation='wordFlash 1.2s both';index++;if(index<words.length){setTimeout(playFinal,1250)}else{setTimeout(dissolveFinal,1300)}}
