@@ -54,6 +54,18 @@
 .memory b{display:block;color:#a63f68;font:1.35rem 'Playfair Display',serif;margin-bottom:5px}
 .memory p{margin:0;color:#563342;line-height:1.65;font-size:.93rem}
 .vault-open .close-vault{display:block;margin:16px auto 0;border:0;background:#a83e68;color:white;border-radius:24px;padding:11px 20px;cursor:pointer}
+\n
+/* Dua page */
+.dua-screen{background:radial-gradient(ellipse at 50% 40%,#45263b,#160e18 78%);color:#fff4f6;flex-direction:column;text-align:center}
+.dua-screen h2{font:clamp(3rem,10vw,5rem) 'Great Vibes',cursive;color:#ffd1e0;text-shadow:0 0 22px #ed80a9;margin:8px 0}
+.dua-lead{max-width:510px;line-height:1.75;color:#e8cbd6;margin:0 auto 24px}
+.dua-list{width:min(760px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;text-align:left}
+.dua-card{background:linear-gradient(145deg,#fff8f7,#f8e4eb);color:#432633;border:1px solid #eab7c9;border-radius:18px;padding:19px;box-shadow:0 10px 26px #0002;animation:heartIn .7s both}
+.dua-card:nth-child(2n){animation-delay:.12s}
+.dua-card h3{font:1.35rem 'Playfair Display',serif;color:#a9446b;margin:0 0 8px}
+.dua-card p{font: .96rem/1.7 'Playfair Display',serif;margin:0}
+.dua-end{font:clamp(1.8rem,6vw,2.6rem) 'Great Vibes',cursive;color:#ffd2e1;margin:22px 0 0}
+@media(max-width:520px){.dua-list{grid-template-columns:1fr}}
 \n</style>
 </head>
 <body>
@@ -137,7 +149,21 @@
 </div>
 </div>
 </section>
-\n<section class="screen final" id="final">
+\n
+<section class="screen dua-screen" id="dua">
+<div class="eyebrow">a few prayers from my heart</div>
+<h2>A page of duas</h2>
+<p class="dua-lead">Some wishes are best placed in Allah's care. These are the prayers I hope for you as a new year begins. ♡</p>
+<div class="dua-list">
+<article class="dua-card"><h3>For your peace</h3><p>Ya Allah, grant Jana calm in her heart, ease in her worries, and comfort on the days that feel difficult. Replace her anxieties with peace and give her reasons to smile.</p></article>
+<article class="dua-card"><h3>For your health and safety</h3><p>Ya Allah, protect her, grant her good health, keep her safe wherever she goes, and surround her with people and places that are good for her.</p></article>
+<article class="dua-card"><h3>For your Qur’an journey</h3><p>Ya Allah, make the Qur’an a light in her heart and a source of guidance in her life. Make her learning and revision easy, strengthen her memory, and bless her efforts.</p></article>
+<article class="dua-card"><h3>For your family</h3><p>Ya Allah, bless her family with health, mercy, unity, and barakah. Protect them from hardship and grant them goodness in this life and the next.</p></article>
+<article class="dua-card"><h3>For your future</h3><p>Ya Allah, open the doors that are best for her, guide her towards what pleases You, and place barakah in her studies, her plans, and every good step she takes.</p></article>
+<article class="dua-card"><h3>For what lies ahead</h3><p>Ya Allah, if something is good for our deen, our lives, and our future, make it easy in a halal and beautiful way. If it is not, guide us to what is better and grant our hearts contentment.</p></article>
+</div>
+<div class="dua-end">May every sincere dua find its way to the best answer. Ameen. ♡</div>
+</section>\n<section class="screen final" id="final">
 <div id="finalWords"><div class="thanks" id="thanks">Thank you</div><div class="word" id="word">For every thing</div></div>
 <div class="final-quote" id="quote"><p>I hope the thread of your fate is tied to mine.</p><span>— Hadi ♡</span></div>
 </section>
