@@ -104,6 +104,61 @@
  .year-card .bottomline{font-size:clamp(1.4rem,6vw,2.1rem)}
 }
 \n
+/* Final mobile layout correction: keep the bunny and every line in its own space */
+.year-card{
+  min-height:100svh!important;
+  height:auto!important;
+  overflow:visible!important;
+  padding:clamp(30px,5vh,54px) 20px 46px!important;
+  gap:clamp(10px,2vh,18px)!important;
+  justify-content:flex-start!important;
+}
+.year-card .topline{
+  width:min(100%,680px)!important;
+  font-size:clamp(1.9rem,7.2vw,3.25rem)!important;
+  line-height:1.16!important;
+  margin:0 auto!important;
+}
+.year-card .bunny-wrap{
+  width:min(230px,62vw)!important;
+  height:220px!important;
+  flex:0 0 220px!important;
+  margin:0 auto!important;
+}
+.year-card .bunny{
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  display:block!important;
+}
+.year-card .bottomline{
+  width:min(100%,590px)!important;
+  font-size:clamp(1.45rem,5.4vw,2.25rem)!important;
+  line-height:1.32!important;
+  margin:0 auto!important;
+  padding:0 5px!important;
+}
+.year-card .signature{
+  font-size:clamp(2.2rem,7vw,3rem)!important;
+  line-height:1.15!important;
+  margin:0!important;
+}
+.year-card .ready{
+  font-size:clamp(1.15rem,4.5vw,1.7rem)!important;
+  line-height:1.35!important;
+  margin:0!important;
+}
+.year-card>.back{margin:2px 0 0!important;flex:0 0 auto!important}
+.year-card .decor-heart{pointer-events:none}
+@media(max-width:600px){
+ .year-card{padding:32px 18px 40px!important;gap:12px!important}
+ .year-card .topline{font-size:clamp(1.8rem,7.5vw,2.5rem)!important}
+ .year-card .bunny-wrap{width:min(205px,58vw)!important;height:195px!important;flex-basis:195px!important}
+ .year-card .bottomline{font-size:clamp(1.35rem,5.8vw,1.75rem)!important;line-height:1.32!important}
+ .year-card .signature{font-size:2.35rem!important}
+ .year-card .ready{font-size:1.12rem!important}
+}
+
 /* Bunny page visibility fallback: never leave the scene blank */
 .year-card .bunny{opacity:1;transform:none}
 .year-card .topline,.year-card .bottomline,.year-card .ready,.year-card .signature{opacity:1;transform:none}
