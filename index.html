@@ -35,6 +35,25 @@
 @keyframes bunnyArrive{0%{opacity:0;transform:translateX(-120vw) translateY(15px)}12%{opacity:1}65%{transform:translateX(12px) translateY(-8px)}80%{transform:translateX(-5px) translateY(2px)}100%{opacity:1;transform:translateX(0) translateY(0)}}
 @keyframes runLeg{to{transform:rotate(32deg)}}@keyframes earBounce{to{transform:rotate(8deg)}}@keyframes flowerPop{to{opacity:1;transform:scale(1) rotate(0)}}@keyframes facePop{to{opacity:1;transform:scale(1)}}@keyframes heartAppear{from{opacity:0;transform:scale(.2) rotate(-25deg)}to{opacity:.9;transform:scale(1) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.year-card .bunny,.year-card .bunny .leg,.year-card .bunny .ear{animation:none!important;transform:none!important;opacity:1!important}.year-card .topline,.year-card .bottomline,.year-card .ready,.year-card .signature{opacity:1;transform:none}}
+\n
+/* Memory vault */
+.vault-screen{background:radial-gradient(ellipse at 50% 45%,#5b2b45,#1a1019 78%);flex-direction:column;text-align:center;color:#fff4f6}
+.vault-screen h2{font:clamp(3rem,10vw,5rem) 'Great Vibes',cursive;color:#ffd2e1;text-shadow:0 0 24px #f37ca8;margin:8px 0}
+.vault-intro{max-width:440px;line-height:1.7;color:#eacbd5;margin:0 auto 22px}
+.vault-box{width:min(430px,100%);padding:26px 20px;border:1px solid #e9a4bd88;border-radius:26px;background:linear-gradient(145deg,#fff0f5,#eec0d0);color:#4b2636;box-shadow:0 18px 55px #0006,0 0 35px #ed8eb955}
+.vault-lock{font-size:3.2rem;filter:drop-shadow(0 5px 9px #d26b91)}
+.vault-dots{font-size:1.7rem;letter-spacing:.35em;min-height:2rem;margin:12px 0;color:#a33b65}
+.vault-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:280px;margin:15px auto 0}
+.vault-key{border:1px solid #d88ca8;background:#fff9fb;color:#71324b;border-radius:13px;padding:13px;font-size:1.1rem;cursor:pointer;box-shadow:0 3px 0 #dba0b5}
+.vault-key:active{transform:translateY(2px);box-shadow:none}
+.vault-key.action{font-size:.85rem;background:#f5d8e2}
+.vault-error{min-height:1.3em;color:#9b3158;font-size:.85rem;margin:10px 0 0}
+.vault-open{display:none;text-align:left;animation:paperIn .8s both}
+.vault-open h3{font:2.5rem 'Great Vibes',cursive;text-align:center;color:#a63f68;margin:0 0 8px}
+.memory{background:#fff8fb;border:1px solid #f0c4d2;border-radius:16px;padding:14px 15px;margin:12px 0;box-shadow:0 6px 16px #9d496c12}
+.memory b{display:block;color:#a63f68;font:1.35rem 'Playfair Display',serif;margin-bottom:5px}
+.memory p{margin:0;color:#563342;line-height:1.65;font-size:.93rem}
+.vault-open .close-vault{display:block;margin:16px auto 0;border:0;background:#a83e68;color:white;border-radius:24px;padding:11px 20px;cursor:pointer}
 \n</style>
 </head>
 <body>
@@ -87,6 +106,37 @@
 <div class="signature">— Hadi ♡</div>
 <div class="ready">(Be ready for 2027 as well!) ♡</div>
 </section>
+\n
+<section class="screen vault-screen" id="vault">
+<div class="eyebrow">a little place for our memories</div>
+<h2>Our Memory Vault</h2>
+<p class="vault-intro">Some moments are too precious to leave out in the open. This little vault has a birthday-shaped key. ♡</p>
+<div class="vault-box" id="vaultBox">
+<div id="vaultLock">
+<div class="vault-lock">🔐</div>
+<div style="font:1.3rem 'Playfair Display',serif">Enter your birthday</div>
+<p style="font-size:.8rem;color:#88566b;margin:6px 0">DDMMYYYY · eight little numbers</p>
+<div class="vault-dots" id="vaultDots">○ ○ ○ ○ ○ ○ ○ ○</div>
+<div class="vault-keypad">
+<button class="vault-key" onclick="vaultPress('1')">1</button><button class="vault-key" onclick="vaultPress('2')">2</button><button class="vault-key" onclick="vaultPress('3')">3</button>
+<button class="vault-key" onclick="vaultPress('4')">4</button><button class="vault-key" onclick="vaultPress('5')">5</button><button class="vault-key" onclick="vaultPress('6')">6</button>
+<button class="vault-key" onclick="vaultPress('7')">7</button><button class="vault-key" onclick="vaultPress('8')">8</button><button class="vault-key" onclick="vaultPress('9')">9</button>
+<button class="vault-key action" onclick="vaultClear()">Clear</button><button class="vault-key" onclick="vaultPress('0')">0</button><button class="vault-key action" onclick="vaultBackspace()">⌫</button>
+</div>
+<div class="vault-error" id="vaultError" aria-live="polite"></div>
+</div>
+<div class="vault-open" id="vaultOpen">
+<h3>For the moments I keep ♡</h3>
+<div class="memory"><b>Your laugh</b><p>One of my favourite sounds. I hope I get to hear it in a thousand more ordinary and extraordinary moments.</p></div>
+<div class="memory"><b>Our silly little world</b><p>“M high”, your scoldings, and that legendary “toke maar kheno ai?” — tiny things that somehow became favourite memories.</p></div>
+<div class="memory"><b>Your eyes</b><p>Some things are hard to explain properly. This is one of them. I just hope you know how special they are to me.</p></div>
+<div class="memory"><b>The calls</b><p>Even when we're far apart, those conversations make the distance feel a little smaller. Here's to more stories and laughter.</p></div>
+<div class="memory"><b>A promise for the next chapter</b><p>May the next year bring you gentleness, peace, answered duas, and many reasons to smile. I hope we keep collecting good memories.</p></div>
+<div style="font:1.8rem 'Great Vibes',cursive;text-align:center;color:#a63f68;margin-top:15px">— Hadi ♡</div>
+<button class="close-vault" onclick="vaultClose()">Close the vault</button>
+</div>
+</div>
+</section>
 \n<section class="screen final" id="final">
 <div id="finalWords"><div class="thanks" id="thanks">Thank you</div><div class="word" id="word">For every thing</div></div>
 <div class="final-quote" id="quote"><p>I hope the thread of your fate is tied to mine.</p><span>— Hadi ♡</span></div>
@@ -105,7 +155,14 @@ const letters=[
 function openLetter(i){document.getElementById('letterTitle').textContent='Dear Jana,';document.getElementById('letterBody').textContent=letters[i][1];document.getElementById('letter').classList.remove('hidden');document.getElementById('letter').scrollIntoView({behavior:'smooth'});document.querySelectorAll('.heart')[i].style.boxShadow='0 0 24px #e8789d88'}
 function closeLetter(){document.getElementById('letter').classList.add('hidden');document.getElementById('hearts').scrollIntoView({behavior:'smooth'})}
 function floatingHearts(){const s=document.getElementById('home');for(let i=0;i<18;i++){let e=document.createElement('span');e.className='float';e.textContent='♡';e.style.left=Math.random()*100+'%';e.style.animationDuration=(9+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*18)+'s';s.appendChild(e)}}
-floatingHearts();\nconst yearCardObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');yearCardObserver.unobserve(e.target)}})},{threshold:.35});yearCardObserver.observe(document.getElementById('year-card'));
+floatingHearts();
+let vaultCode='';
+function vaultRender(){document.getElementById('vaultDots').textContent=Array.from({length:8},(_,i)=>i<vaultCode.length?'●':'○').join(' ')}
+function vaultPress(n){if(vaultCode.length>=8)return;vaultCode+=n;vaultRender();if(vaultCode.length===8){if(vaultCode==='03062008'){document.getElementById('vaultError').textContent='Unlocked — just for you ♡';setTimeout(()=>{document.getElementById('vaultLock').style.display='none';document.getElementById('vaultOpen').style.display='block';document.getElementById('vaultBox').style.boxShadow='0 18px 55px #0006,0 0 55px #f6c66c'},350)}else{document.getElementById('vaultError').textContent='Not quite, try your birthday again ♡';setTimeout(()=>{vaultCode='';vaultRender();document.getElementById('vaultError').textContent=''},1100)}}}
+function vaultClear(){vaultCode='';vaultRender();document.getElementById('vaultError').textContent=''}
+function vaultBackspace(){vaultCode=vaultCode.slice(0,-1);vaultRender()}
+function vaultClose(){document.getElementById('vaultOpen').style.display='none';document.getElementById('vaultLock').style.display='block';vaultClear()}
+\nconst yearCardObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');yearCardObserver.unobserve(e.target)}})},{threshold:.35});yearCardObserver.observe(document.getElementById('year-card'));
 const words=['For every thing','For every laugh','For every smile','For every moment','For every prayer','For every memory','For every little thing','For being you'];
 let index=0;
 function playFinal(){const word=document.getElementById('word');word.textContent=words[index];word.style.animation='none';void word.offsetWidth;word.style.animation='wordFlash 1.2s both';index++;if(index<words.length){setTimeout(playFinal,1250)}else{setTimeout(dissolveFinal,1300)}}
