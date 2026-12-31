@@ -48,6 +48,18 @@
 .vault-key:active{transform:translateY(2px);box-shadow:none}
 .vault-key.action{font-size:.85rem;background:#f5d8e2}
 .vault-error{min-height:1.3em;color:#9b3158;font-size:.85rem;margin:10px 0 0}
+.vault-gallery-intro{text-align:center;color:#805468;font-size:.9rem;margin:0 auto 18px;max-width:34ch}
+.vault-memory-grid{display:grid;gap:16px}
+.vault-photo-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(115px,.8fr);gap:12px;align-items:center;background:#fff8fb;border:1px solid #f0c4d2;border-radius:18px;padding:10px;box-shadow:0 6px 16px #9d496c12}
+.vault-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
+.vault-photo-pair figure{margin:0;background:#fff;border:1px solid #f0d6df;padding:5px 5px 8px;box-shadow:0 3px 9px #71324b18;transform:rotate(-1deg)}
+.vault-photo-pair figure:nth-child(2){transform:rotate(1.5deg)}
+.vault-photo-pair img{display:block;width:100%;height:clamp(105px,29vw,185px);object-fit:cover;border-radius:3px}
+.vault-photo-pair figcaption{font:.68rem 'Playfair Display',serif;color:#805468;text-align:center;padding-top:6px;line-height:1.25}
+.vault-photo-note{min-width:0}
+.vault-photo-note b{display:block;color:#a63f68;font:1.12rem 'Playfair Display',serif;margin-bottom:6px}
+.vault-photo-note p{margin:0;color:#563342;line-height:1.55;font-size:.82rem}
+@media(max-width:430px){.vault-photo-row{grid-template-columns:minmax(0,1.1fr) minmax(100px,.9fr);gap:8px;padding:8px}.vault-photo-note p{font-size:.76rem}.vault-photo-pair img{height:120px}}
 .vault-open{display:none;text-align:left;animation:paperIn .8s both}
 .vault-open h3{font:2.5rem 'Great Vibes',cursive;text-align:center;color:#a63f68;margin:0 0 8px}
 .memory{background:#fff8fb;border:1px solid #f0c4d2;border-radius:16px;padding:14px 15px;margin:12px 0;box-shadow:0 6px 16px #9d496c12}
@@ -178,9 +190,13 @@
 </div>
 <div class="vault-open" id="vaultOpen">
 <h3>For the moments I keep ♡</h3>
-<div class="memory"><b>Your laugh</b><p>One of my favourite sounds. I hope I get to hear it in a thousand more ordinary and extraordinary moments.</p></div>
+<p class="vault-gallery-intro">A little gallery of the faces behind my favourite memories.</p>
+<div class="vault-memory-grid">
+<article class="vault-photo-row"><div class="vault-photo-pair"><figure><img src="assets/hadi-1.jpg" alt="Hadi smiling"><figcaption>That smile of mine ♡</figcaption></figure><figure><img src="assets/hadi-2.jpg" alt="Hadi in a playful pose"><figcaption>A very serious pose (not really)</figcaption></figure></div><div class="vault-photo-note"><b>My side of the story</b><p>Two little snapshots of me, saved here because I wanted you to have a piece of my everyday world too.</p></div></article>
+<article class="vault-photo-row"><div class="vault-photo-pair"><figure><img src="assets/jana-1.jpg" alt="Jana holding a flower"><figcaption>You and your flowers ♡</figcaption></figure><figure><img src="assets/jana-2.jpg" alt="Jana smiling"><figcaption>One of my favourite smiles</figcaption></figure></div><div class="vault-photo-note"><b>Your side of the story</b><p>I could look at these pictures a hundred times and still find another little detail to adore. I hope you always have reasons to smile like this.</p></div></article>
+<article class="vault-photo-row"><div class="vault-photo-pair"><figure><img src="assets/hadi-3.jpg" alt="Hadi making a thoughtful expression"><figcaption>Me pretending to be thoughtful</figcaption></figure><figure><img src="assets/jana-3.jpg" alt="Jana with a playful filter"><figcaption>Your silly side too ♡</figcaption></figure></div><div class="vault-photo-note"><b>Us, in our own little way</b><p>Different places, different days, but somehow these little pictures belong in the same memory vault. Here's to more moments worth keeping.</p></div></article>
+</div>
 <div class="memory"><b>Our silly little world</b><p>“M high”, your scoldings, and that legendary “toke maar kheno ai?” — tiny things that somehow became favourite memories.</p></div>
-<div class="memory"><b>Your eyes</b><p>Some things are hard to explain properly. This is one of them. I just hope you know how special they are to me.</p></div>
 <div class="memory"><b>The calls</b><p>Even when we're far apart, those conversations make the distance feel a little smaller. Here's to more stories and laughter.</p></div>
 <div class="memory"><b>A promise for the next chapter</b><p>May the next year bring you gentleness, peace, answered duas, and many reasons to smile. I hope we keep collecting good memories.</p></div>
 <div style="font:1.8rem 'Great Vibes',cursive;text-align:center;color:#a63f68;margin-top:15px">— Hadi ♡</div>
